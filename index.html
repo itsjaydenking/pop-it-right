@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pop It Right!</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand" aria-label="Game title">🎈 Pop It Right!</div>
+
+      <div class="target">
+        <span class="label">Find:</span>
+        <span id="target-emoji" class="target-emoji" aria-hidden="true"
+          >🍎</span
+        >
+        <strong id="target-word" class="target-word">apple</strong>
+      </div>
+
+      <div class="hud-right">
+        <div class="score">
+          <span>Score:</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="accuracy">
+          <span>Accuracy:</span>
+          <strong id="accuracy">100%</strong>
+        </div>
+        <button
+          id="btn-sound"
+          class="btn btn-icon"
+          aria-pressed="true"
+          title="Toggle sound"
+        >
+          🔊
+        </button>
+      </div>
+    </header>
+
+    <!-- Start Screen -->
+    <section id="start-screen" class="screen center">
+      <div class="card">
+        <h1>Pop It Right!</h1>
+        <p>Select a category and mode, then press Play.</p>
+
+        <div class="row">
+          <div>
+            <h3>Category</h3>
+            <div class="choices">
+              <label
+                ><input type="radio" name="category" value="fruits" checked />
+                Fruits</label
+              >
+              <label
+                ><input type="radio" name="category" value="animals" />
+                Animals</label
+              >
+              <label
+                ><input type="radio" name="category" value="vehicles" />
+                Vehicles</label
+              >
+            </div>
+          </div>
+
+          <div>
+            <h3>Mode</h3>
+            <div class="choices">
+              <label
+                ><input type="radio" name="mode" value="single" checked />
+                Single target</label
+              >
+              <label
+                ><input type="radio" name="mode" value="rotate" /> Target
+                changes</label
+              >
+            </div>
+          </div>
+
+          <div>
+            <h3>Round length</h3>
+            <div class="choices">
+              <label
+                ><input type="radio" name="length" value="30" checked />
+                30s</label
+              >
+              <label><input type="radio" name="length" value="45" /> 45s</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="btn-start" class="btn btn-primary">Play</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Screen -->
+    <section id="game-screen" class="screen hidden">
+      <div class="center">
+        <div class="timebar-wrap" aria-label="Time remaining">
+          <div class="time-bar" id="time-bar" style="width: 100%"></div>
+        </div>
+      </div>
+      <main id="playfield" class="playfield" aria-label="Game playfield"></main>
+    </section>
+
+    <!-- Results Screen -->
+    <section id="results-screen" class="screen center hidden">
+      <div class="card">
+        <h2>Round Results</h2>
+        <div class="results-grid">
+          <div class="result">
+            <span class="result-label">Correct</span>
+            <span id="r-correct" class="result-value">0</span>
+          </div>
+          <div class="result">
+            <span class="result-label">Wrong</span>
+            <span id="r-wrong" class="result-value">0</span>
+          </div>
+          <div class="result">
+            <span class="result-label">Missed</span>
+            <span id="r-missed" class="result-value">0</span>
+          </div>
+          <div class="result">
+            <span class="result-label">Accuracy</span>
+            <span id="r-accuracy" class="result-value">0%</span>
+          </div>
+          <div class="result">
+            <span class="result-label">High Score</span>
+            <span id="r-highscore" class="result-value">0</span>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="btn-next-round" class="btn btn-primary">
+            Next Round
+          </button>
+          <button id="btn-change-settings" class="btn">Change Settings</button>
+          <button id="btn-exit" class="btn">Exit</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Audio (optional; swap in your own) -->
+    <audio id="sfx-pop" preload="auto">
+      <!-- <source src="assets/pop.mp3" type="audio/mpeg" /> -->
+    </audio>
+
+    <script src="script.js"></script>
+  </body>
+</html>
